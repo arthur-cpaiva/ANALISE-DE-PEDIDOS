@@ -1,0 +1,51 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="ANALISE DE PEDIDOS"/>
+        <attribute name="authors" value="arthur.cpaiva1"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-05-07 10:02:44 "/>
+        <attribute name="created" value="YXJ0aHVyLmNwYWl2YTE7U0FOMDcxNzQ4MlcxMS0xOzIwMjYtMDUtMDc7IjA5OjI3OjA2ICI7MzQ1Ng=="/>
+        <attribute name="edited" value="YXJ0aHVyLmNwYWl2YTE7U0FOMDcxNzQ4MlcxMS0xOzIwMjYtMDUtMDc7IjEwOjAyOjQ0ICI7MTszNTUx"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="aprovadoAutomaticamente, revis&#227;oManual, Rejeitado, valor, total" type="Integer" array="False" size=""/>
+            <assign variable="aprovadoAutomaticamente" expression="0"/>
+            <assign variable="revis&#227;oManual" expression="0"/>
+            <assign variable="Rejeitado" expression="0"/>
+            <output expression="&quot;Qual o valor do pedido?&quot;" newline="True"/>
+            <input variable="valor"/>
+            <while expression="Valor&lt;&gt;0">
+                <if expression="valor&lt;=500">
+                    <then>
+                        <output expression="&quot;Aprovado  Automaticamente&quot;" newline="True"/>
+                        <assign variable="aprovadoAutomaticamente" expression="aprovadoAutomaticamente+1"/>
+                        <output expression="&quot;Qual o valor do pedido?&quot;" newline="True"/>
+                        <input variable="valor"/>
+                    </then>
+                    <else>
+                        <if expression="valor&gt;=501 &amp;&amp; valor&lt;1000">
+                            <then>
+                                <output expression="&quot;Revis&#227;o Manual&quot;" newline="True"/>
+                                <assign variable="revis&#227;oManual" expression="revis&#227;oManual+1"/>
+                                <output expression="&quot;Qual o valor do pedido?&quot;" newline="True"/>
+                                <input variable="valor"/>
+                            </then>
+                            <else>
+                                <output expression="&quot;Rejeitado&quot;" newline="True"/>
+                                <assign variable="Rejeitado" expression="Rejeitado+1"/>
+                                <output expression="&quot;Qual o valor do pedido?&quot;" newline="True"/>
+                                <input variable="valor"/>
+                            </else>
+                        </if>
+                    </else>
+                </if>
+            </while>
+            <output expression="&quot;O total de pedidos Aprovados Automaticamente:&quot; &amp; aprovadoAutomaticamente" newline="True"/>
+            <output expression="&quot;O total de pedidos pra Revis&#227;o Manual &#233; de:&quot; &amp; revis&#227;oManual" newline="True"/>
+            <output expression="&quot;O total de pedidos Rejeitados &#233; de:&quot; &amp; Rejeitado" newline="True"/>
+        </body>
+    </function>
+</flowgorithm>
